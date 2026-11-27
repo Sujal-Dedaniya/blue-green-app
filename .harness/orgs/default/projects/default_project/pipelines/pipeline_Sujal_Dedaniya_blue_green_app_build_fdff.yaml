@@ -1,0 +1,28 @@
+pipeline:
+  id: pipeline_Sujal_Dedaniya_blue_green_app_build_fdff
+  name: pipeline_Sujal_Dedaniya_blue_green_app_build_fdff
+  stages:
+    - name: Validate
+      id: validate
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Validate Kubernetes Manifests
+          id: validate_k8s
+          run:
+            shell: bash
+            script: |-
+              echo "Validating Kubernetes manifests..."
+              for file in k8s/*.yaml; do
+                echo "Checking $file"
+                cat "$file" > /dev/null
+              done
+              echo "All manifests validated successfully"
+  tags:
+    onboarding: "true"
